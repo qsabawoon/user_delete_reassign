@@ -119,6 +119,7 @@ function user_delete_reassign_user_cancel($edit, $account, $method) {
       $new_user = User::load($edit['user_cancel_reassign_to']);
       Drupal::moduleHandler()->loadInclude('node', 'inc', 'node.admin');
       $nodes = \Drupal::entityQuery('node')
+        ->accessCheck(FALSE)
         ->condition('uid', $account->id())
         ->execute();
       node_mass_update($nodes, ['uid' => $new_user->id()], NULL, TRUE);

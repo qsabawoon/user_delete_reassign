@@ -1,0 +1,19 @@
+{
+  "name": "drupal/user_delete_reassign",
+  "description": "Adds an account cancellation method that disables the account and reassigns its content to another user.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "drupal/core": "^9 || ^10 || ^11"
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\user_delete_reassign\\": "src/"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    }
+  }
+}

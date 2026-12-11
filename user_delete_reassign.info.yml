@@ -1,5 +1,5 @@
 name: 'User Delete Reassign'
 type: module
 description: 'Alters the user deletion form allowing users to reassign their content to some other existing users.'
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 configure: user_delete_reassign.settings

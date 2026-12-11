@@ -5,6 +5,7 @@ namespace Drupal\user_delete_reassign\Form;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\Role;
 
 /**
  * Configure user delete reassign settings for this site.
@@ -33,9 +34,9 @@ class UserDeleteReassignConfigForm extends ConfigFormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
     $config = $this->config('user_delete_reassign.settings');
 
-    $roles = user_role_names(TRUE);
-    foreach ($roles as $id => $val) {
-      $roles[$id] = Html::escape($val);
+    $roles = [];
+    foreach (Role::loadMultiple() as $id => $role) {
+      $roles[$id] = Html::escape($role->label());
     }
 
     $form['role_filter'] = [
